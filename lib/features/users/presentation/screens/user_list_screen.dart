@@ -16,6 +16,7 @@ class UserListScreen extends ConsumerWidget {
       appBar: AppBar(
         scrolledUnderElevation: 0,
         elevation: 0,
+        centerTitle: true,
         title: const Text('Directory Database'),
         actions: [
           PopupMenuButton<ThemeMode>(
