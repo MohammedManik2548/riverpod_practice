@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../data/providers/user_details_provider.dart';
 
 class UserDetailsScreen extends ConsumerWidget {
@@ -13,9 +12,6 @@ class UserDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        scrolledUnderElevation: 0,
-        elevation: 0,
-        centerTitle: true,
         title: const Text('Profile Summary'),
       ),
       body: switch (userDetailsAsync) {
@@ -42,7 +38,7 @@ class UserDetailsScreen extends ConsumerWidget {
         AsyncError(:final error) => Center(
           child: Text('Failed loading: $error'),
         ),
-        _ => const Center(child: CircularProgressIndicator()),
+        (_) => const Center(child: CircularProgressIndicator()),
       },
     );
   }

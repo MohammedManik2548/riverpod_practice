@@ -13,7 +13,8 @@ class AppTheme {
         backgroundColor: Color(0xFF4CAF50),
         foregroundColor: Colors.white,
         elevation: 0,
-        centerTitle: false,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
       ),
 
       colorScheme: ColorScheme.fromSeed(
@@ -35,7 +36,8 @@ class AppTheme {
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         elevation: 0,
-        centerTitle: false,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
       ),
 
       colorScheme: ColorScheme.fromSeed(

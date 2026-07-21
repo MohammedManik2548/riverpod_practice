@@ -12,11 +12,36 @@ class UserListScreen extends ConsumerWidget {
     final usersAsync = ref.watch(userCacheProvider);
     final currentTheme = ref.watch(appThemeModeProvider);
 
+    // ✨ LISTEN FOR THEME MUTATIONS ENGINE SIDE-EFFECTS
+    ref.listen<ThemeMode>(appThemeModeProvider, (previous, next) {
+      if (previous == null) return;
+
+      final message = switch (next) {
+        ThemeMode.light => 'Light mode turned on',
+        ThemeMode.dark => 'Dark mode turned on',
+        ThemeMode.system => 'System default mode restored',
+      };
+
+      ScaffoldMessenger.of(context).clearSnackBars();
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            message,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontWeight: FontWeight.w500),
+          ),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 2),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
+      );
+    });
+
     return Scaffold(
       appBar: AppBar(
-        scrolledUnderElevation: 0,
-        elevation: 0,
-        centerTitle: true,
         title: const Text('Directory Database'),
         actions: [
           PopupMenuButton<ThemeMode>(
@@ -28,6 +53,23 @@ class UserListScreen extends ConsumerWidget {
             }),
             onSelected: (ThemeMode mode) {
               ref.read(appThemeModeProvider.notifier).toggleTheme(mode);
+              // final message = switch (mode) {
+              //   ThemeMode.light => 'Light mode turned on',
+              //   ThemeMode.dark => 'Dark mode turned on',
+              //   ThemeMode.system => 'System default mode restored',
+              // };
+              //
+              // ScaffoldMessenger.of(context).clearSnackBars();
+              //
+              // ScaffoldMessenger.of(context).showSnackBar(
+              //   SnackBar(
+              //     content: Text(
+              //       textAlign: TextAlign.center,
+              //       message,
+              //       style: const TextStyle(fontWeight: FontWeight.w500),
+              //     ),
+              //   ),
+              // );
             },
             itemBuilder: (context) => [
               const PopupMenuItem(
@@ -90,7 +132,7 @@ class UserListScreen extends ConsumerWidget {
           AsyncError(:final error) => Center(
             child: Text('Failed synchronization: $error'),
           ),
-          _ => const Center(child: CircularProgressIndicator()),
+          (_) => const Center(child: CircularProgressIndicator()),
         },
       ),
     );
