@@ -38,7 +38,7 @@ class UserDetailsScreen extends ConsumerWidget {
         AsyncError(:final error) => Center(
           child: Text('Failed loading: $error'),
         ),
-        (_) => const Center(child: CircularProgressIndicator()),
+        _ => const Center(child: CircularProgressIndicator()),
       },
     );
   }
