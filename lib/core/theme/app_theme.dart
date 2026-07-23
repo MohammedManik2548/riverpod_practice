@@ -7,7 +7,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      scaffoldBackgroundColor: const Color(0xFFE8F5E9),
+      scaffoldBackgroundColor: Colors.white,
 
       appBarTheme: const AppBarTheme(
         backgroundColor: Color(0xFF4CAF50),
@@ -43,7 +43,7 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
         seedColor: Colors.green,
         brightness: Brightness.dark,
-        primary: Colors.green,
+        primary: const Color(0xFF2E7D32),
         surface: const Color(0xFF121212),
       ),
     );

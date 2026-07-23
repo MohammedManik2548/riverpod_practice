@@ -15,10 +15,8 @@ class UserLocalDataSourceImpl implements UserLocalDataSource{
 
   @override
   Future<void> cacheUsers(List<UserModel> usersToCache) async {
-    final JsonString = jsonEncode(usersToCache.map((user)=> user.toJson()).toList());
-    await _sharedPreferences.setString(_cacheKey, JsonString);
-
-    throw UnimplementedError();
+    final jsonString = jsonEncode(usersToCache.map((user)=> user.toJson()).toList());
+    await _sharedPreferences.setString(_cacheKey, jsonString);
   }
 
   @override
