@@ -28,7 +28,7 @@ class MyApp extends ConsumerWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
-      home: UserListScreen(),
+      home: const UserListScreen(),
     );
   }
 }

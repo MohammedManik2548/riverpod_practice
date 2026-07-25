@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_test/core/constants/text_constants.dart';
 import 'package:riverpod_test/core/theme/theme_provider.dart';
 import '../../data/providers/user_cache_provider.dart';
 import 'user_details_screen.dart';
@@ -26,9 +27,9 @@ class UserListScreen extends ConsumerWidget {
             onSelected: (ThemeMode mode) {
               ref.read(appThemeModeProvider.notifier).toggleTheme(mode);
               final message = switch (mode) {
-                ThemeMode.light => 'Light mode turned on',
-                ThemeMode.dark => 'Dark mode turned on',
-                ThemeMode.system => 'System default mode restored',
+                ThemeMode.light => TextConstants.lightModeText,
+                ThemeMode.dark => TextConstants.darkModeText,
+                ThemeMode.system => TextConstants.systemModeText,
               };
 
               ScaffoldMessenger.of(context)

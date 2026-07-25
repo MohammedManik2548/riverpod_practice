@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -7,7 +8,7 @@ import '../storage/secure_storage_provider.dart';
 part 'dio_provider.g.dart';
 
 @riverpod
-Dio dio(DioRef ref) {
+Dio dio(Ref ref) {
   final dio = Dio(
     BaseOptions(
       baseUrl: ApiConstants.baseUrl,
@@ -33,8 +34,8 @@ Dio dio(DioRef ref) {
 
         final token = await tokenService.getToken();
         if (token != null) {
-          options.headers['${ApiConstants.authorizationHeader}'] =
-              '${ApiConstants.bearerPrefix} $token';
+          options.headers[ApiConstants.authorizationHeader] =
+              '${ApiConstants.bearerPrefix}$token';
         }
         return handler.next(options);
       },
@@ -43,8 +44,8 @@ Dio dio(DioRef ref) {
           final success = await _refreshToken(ref);
           if (success) {
             final token = await tokenService.getToken();
-            e.requestOptions.headers['${ApiConstants.authorizationHeader}'] =
-                '${ApiConstants.bearerPrefix} $token';
+            e.requestOptions.headers[ApiConstants.authorizationHeader] =
+                '${ApiConstants.bearerPrefix}$token';
 
             final response = await dio.fetch(e.requestOptions);
             return handler.resolve(response);
@@ -71,7 +72,7 @@ Dio dio(DioRef ref) {
   return dio;
 }
 
-Future<bool> _refreshToken(DioRef ref) async {
+Future<bool> _refreshToken(Ref ref) async {
   final tokenService = ref.read(tokenServiceProvider);
   final refreshToken = await tokenService.getRefreshToken();
 

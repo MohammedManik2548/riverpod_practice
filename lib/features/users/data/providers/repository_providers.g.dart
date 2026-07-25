@@ -7,7 +7,7 @@ part of 'repository_providers.dart';
 // **************************************************************************
 
 String _$userRemoteDataSourceHash() =>
-    r'035b596207697557bf258a3dcd3416a14ede82ec';
+    r'271325582d27b8b05116ad9114d540cd2717d476';
 
 /// See also [userRemoteDataSource].
 @ProviderFor(userRemoteDataSource)
@@ -26,7 +26,7 @@ final userRemoteDataSourceProvider =
 // ignore: unused_element
 typedef UserRemoteDataSourceRef = AutoDisposeProviderRef<UserRemoteDataSource>;
 String _$userLocalDataSourceHash() =>
-    r'5ec8ddb0f66609fd3302c333a627c6524191b2b1';
+    r'c17d0bcbc66db3e263d8c4bfd557c222d3108235';
 
 /// See also [userLocalDataSource].
 @ProviderFor(userLocalDataSource)
@@ -44,7 +44,7 @@ final userLocalDataSourceProvider =
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef UserLocalDataSourceRef = AutoDisposeProviderRef<UserLocalDataSource>;
-String _$userRepositoryHash() => r'098daaa0b8729e50fa1d91d44b7671af37bcd312';
+String _$userRepositoryHash() => r'c819428a86f85b73b7dcbe2e3ea5aa12745f84e7';
 
 /// See also [userRepository].
 @ProviderFor(userRepository)
