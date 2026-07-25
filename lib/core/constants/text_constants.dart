@@ -1,4 +1,4 @@
-class TextConstants{
+class TextConstants {
   TextConstants._();
 
   static const lightModeText = 'Light mode turned on';
@@ -7,5 +7,4 @@ class TextConstants{
 
   // static const listPageText = 'Directory Database';
   // static const profilePageText = 'Profile Summary';
-
 }

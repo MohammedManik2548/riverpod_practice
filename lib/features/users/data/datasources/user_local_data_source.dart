@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user_model.dart';
 
-abstract class UserLocalDataSource{
+abstract class UserLocalDataSource {
   Future<List<UserModel>?> getLastCachedUsers();
   Future<void> cacheUsers(List<UserModel> usersToCache);
 }
 
-class UserLocalDataSourceImpl implements UserLocalDataSource{
+class UserLocalDataSourceImpl implements UserLocalDataSource {
   final SharedPreferences _sharedPreferences;
   static const _cacheKey = 'CACHED_USER_LIST';
 
@@ -15,18 +15,18 @@ class UserLocalDataSourceImpl implements UserLocalDataSource{
 
   @override
   Future<void> cacheUsers(List<UserModel> usersToCache) async {
-    final jsonString = jsonEncode(usersToCache.map((user)=> user.toJson()).toList());
+    final jsonString =
+        jsonEncode(usersToCache.map((user) => user.toJson()).toList());
     await _sharedPreferences.setString(_cacheKey, jsonString);
   }
 
   @override
   Future<List<UserModel>?> getLastCachedUsers() async {
     final jsonString = _sharedPreferences.getString(_cacheKey);
-    if(jsonString != null){
+    if (jsonString != null) {
       final List<dynamic> decoded = jsonDecode(jsonString);
-      return decoded.map((json)=> UserModel.fromJson(json)).toList();
+      return decoded.map((json) => UserModel.fromJson(json)).toList();
     }
     return null;
   }
-
 }
