@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:riverpod_test/core/router/router.dart';
 import 'package:riverpod_test/core/constants/text_constants.dart';
 import 'package:riverpod_test/core/theme/theme_provider.dart';
 import '../../data/providers/user_cache_provider.dart';
-import 'user_details_screen.dart';
 
 class UserListScreen extends ConsumerWidget {
   const UserListScreen({super.key});
@@ -92,12 +93,9 @@ class UserListScreen extends ConsumerWidget {
                   subtitle: Text(user.email),
                   trailing: const Icon(Icons.arrow_forward_ios),
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            UserDetailsScreen(userId: user.id),
-                      ),
+                    context.goNamed(
+                      AppRoute.userDetails.name,
+                      pathParameters: {'userId': user.id.toString()},
                     );
                   },
                 );
