@@ -83,28 +83,29 @@ class UserListScreen extends ConsumerWidget {
         onRefresh: () => ref.read(userCacheProvider.notifier).refresh(),
         child: switch (usersAsync) {
           AsyncData(:final value) => ListView.builder(
-            itemCount: value.length,
-            itemBuilder: (context, index) {
-              final user = value[index];
-              return ListTile(
-                leading: CircleAvatar(child: Text(user.name[0])),
-                title: Text(user.name),
-                subtitle: Text(user.email),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => UserDetailsScreen(userId: user.id),
-                    ),
-                  );
-                },
-              );
-            },
-          ),
+              itemCount: value.length,
+              itemBuilder: (context, index) {
+                final user = value[index];
+                return ListTile(
+                  leading: CircleAvatar(child: Text(user.name[0])),
+                  title: Text(user.name),
+                  subtitle: Text(user.email),
+                  trailing: const Icon(Icons.arrow_forward_ios),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            UserDetailsScreen(userId: user.id),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
           AsyncError(:final error) => Center(
-            child: Text('Failed synchronization: $error'),
-          ),
+              child: Text('Failed synchronization: $error'),
+            ),
           (_) => const Center(child: CircularProgressIndicator()),
         },
       ),

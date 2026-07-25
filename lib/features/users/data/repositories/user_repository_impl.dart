@@ -20,12 +20,12 @@ class UserRepositoryImpl implements UserRepository {
   @override
   Future<List<UserEntity>> getUsers() async {
     final cachedUsers = await localDataSource.getLastCachedUsers();
-    try{
+    try {
       final remoteUsers = await remoteDataSource.fetchUsers();
       await localDataSource.cacheUsers(remoteUsers);
       return remoteUsers;
-    }catch(_){
-      if(cachedUsers != null) return cachedUsers;
+    } catch (_) {
+      if (cachedUsers != null) return cachedUsers;
       rethrow;
     }
   }

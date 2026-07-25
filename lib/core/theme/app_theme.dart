@@ -9,7 +9,6 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: ColorConstants.rowWhite,
-
       appBarTheme: const AppBarTheme(
         backgroundColor: ColorConstants.green500,
         foregroundColor: ColorConstants.rowWhite,
@@ -17,7 +16,6 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: true,
       ),
-
       colorScheme: ColorScheme.fromSeed(
         seedColor: ColorConstants.green,
         brightness: Brightness.light,
@@ -32,7 +30,6 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: ColorConstants.rowBlack,
-
       appBarTheme: const AppBarTheme(
         backgroundColor: ColorConstants.rowBlack,
         foregroundColor: ColorConstants.rowWhite,
@@ -40,7 +37,6 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: true,
       ),
-
       colorScheme: ColorScheme.fromSeed(
         seedColor: ColorConstants.green,
         brightness: Brightness.dark,

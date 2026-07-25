@@ -1,7 +1,8 @@
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl = 'https://jsonplaceholder.typicode.com/'; // Replace with your base URL
+  static const String baseUrl =
+      'https://jsonplaceholder.typicode.com/'; // Replace with your base URL
 
   // Auth endpoints
   static const String login = 'auth/login';
@@ -19,5 +20,4 @@ class ApiConstants {
   static const String accept = 'application/json';
   static const String authorizationHeader = 'Authorization';
   static const String bearerPrefix = 'Bearer ';
-
 }
