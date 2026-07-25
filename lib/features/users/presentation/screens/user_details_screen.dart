@@ -13,7 +13,7 @@ class UserDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(TextConstants.profilePageText),
+        title: const Text('Profile Summary'),
       ),
       body: switch (userDetailsAsync) {
         AsyncData(:final value) => Center(

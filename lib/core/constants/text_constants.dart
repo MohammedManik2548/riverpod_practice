@@ -5,7 +5,7 @@ class TextConstants{
   static const darkModeText = 'Dark mode turned on';
   static const systemModeText = 'System default mode restored';
 
-  static const listPageText = 'Directory Database';
-  static const profilePageText = 'Profile Summary';
+  // static const listPageText = 'Directory Database';
+  // static const profilePageText = 'Profile Summary';
 
 }
