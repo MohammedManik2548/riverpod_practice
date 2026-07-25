@@ -39,15 +39,21 @@ class FetchUserDetailsFamily extends Family<AsyncValue<UserEntity>> {
   const FetchUserDetailsFamily();
 
   /// See also [fetchUserDetails].
-  FetchUserDetailsProvider call(int id) {
-    return FetchUserDetailsProvider(id);
+  FetchUserDetailsProvider call(
+    int id,
+  ) {
+    return FetchUserDetailsProvider(
+      id,
+    );
   }
 
   @override
   FetchUserDetailsProvider getProviderOverride(
     covariant FetchUserDetailsProvider provider,
   ) {
-    return call(provider.id);
+    return call(
+      provider.id,
+    );
   }
 
   static const Iterable<ProviderOrFamily>? _dependencies = null;
@@ -68,19 +74,24 @@ class FetchUserDetailsFamily extends Family<AsyncValue<UserEntity>> {
 /// See also [fetchUserDetails].
 class FetchUserDetailsProvider extends AutoDisposeFutureProvider<UserEntity> {
   /// See also [fetchUserDetails].
-  FetchUserDetailsProvider(int id)
-    : this._internal(
-        (ref) => fetchUserDetails(ref as FetchUserDetailsRef, id),
-        from: fetchUserDetailsProvider,
-        name: r'fetchUserDetailsProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$fetchUserDetailsHash,
-        dependencies: FetchUserDetailsFamily._dependencies,
-        allTransitiveDependencies:
-            FetchUserDetailsFamily._allTransitiveDependencies,
-        id: id,
-      );
+  FetchUserDetailsProvider(
+    int id,
+  ) : this._internal(
+          (ref) => fetchUserDetails(
+            ref as FetchUserDetailsRef,
+            id,
+          ),
+          from: fetchUserDetailsProvider,
+          name: r'fetchUserDetailsProvider',
+          debugGetCreateSourceHash:
+              const bool.fromEnvironment('dart.vm.product')
+                  ? null
+                  : _$fetchUserDetailsHash,
+          dependencies: FetchUserDetailsFamily._dependencies,
+          allTransitiveDependencies:
+              FetchUserDetailsFamily._allTransitiveDependencies,
+          id: id,
+        );
 
   FetchUserDetailsProvider._internal(
     super._createNotifier, {
@@ -146,6 +157,5 @@ class _FetchUserDetailsProviderElement
   @override
   int get id => (origin as FetchUserDetailsProvider).id;
 }
-
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

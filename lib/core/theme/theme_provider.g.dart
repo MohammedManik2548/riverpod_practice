@@ -12,14 +12,13 @@ String _$appThemeModeHash() => r'34ea863e2520b2a9780cca6cf35d5511d844ac34';
 @ProviderFor(AppThemeMode)
 final appThemeModeProvider =
     AutoDisposeNotifierProvider<AppThemeMode, ThemeMode>.internal(
-      AppThemeMode.new,
-      name: r'appThemeModeProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$appThemeModeHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  AppThemeMode.new,
+  name: r'appThemeModeProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$appThemeModeHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$AppThemeMode = AutoDisposeNotifier<ThemeMode>;
 // ignore_for_file: type=lint

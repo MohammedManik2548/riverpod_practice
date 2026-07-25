@@ -12,14 +12,13 @@ String _$userCacheHash() => r'caf94dfcc27a54b5f86905bb4dbe291b5c1f17dd';
 @ProviderFor(UserCache)
 final userCacheProvider =
     AutoDisposeAsyncNotifierProvider<UserCache, List<UserEntity>>.internal(
-      UserCache.new,
-      name: r'userCacheProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$userCacheHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  UserCache.new,
+  name: r'userCacheProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$userCacheHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$UserCache = AutoDisposeAsyncNotifier<List<UserEntity>>;
 // ignore_for_file: type=lint

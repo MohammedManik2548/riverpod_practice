@@ -13,14 +13,14 @@ String _$userRemoteDataSourceHash() =>
 @ProviderFor(userRemoteDataSource)
 final userRemoteDataSourceProvider =
     AutoDisposeProvider<UserRemoteDataSource>.internal(
-      userRemoteDataSource,
-      name: r'userRemoteDataSourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$userRemoteDataSourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  userRemoteDataSource,
+  name: r'userRemoteDataSourceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$userRemoteDataSourceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
@@ -32,14 +32,14 @@ String _$userLocalDataSourceHash() =>
 @ProviderFor(userLocalDataSource)
 final userLocalDataSourceProvider =
     AutoDisposeProvider<UserLocalDataSource>.internal(
-      userLocalDataSource,
-      name: r'userLocalDataSourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$userLocalDataSourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  userLocalDataSource,
+  name: r'userLocalDataSourceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$userLocalDataSourceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element

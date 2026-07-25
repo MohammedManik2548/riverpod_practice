@@ -15,7 +15,7 @@ class UserListScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Directory Database'),
+        title: const Text(TextConstants.listPageText),
         actions: [
           PopupMenuButton<ThemeMode>(
             initialValue: currentTheme,
