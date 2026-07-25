@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_test/core/constants/text_constants.dart';
 import '../../data/providers/user_details_provider.dart';
 
 class UserDetailsScreen extends ConsumerWidget {

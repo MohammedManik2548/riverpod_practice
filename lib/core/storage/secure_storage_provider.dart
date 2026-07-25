@@ -1,10 +1,11 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'secure_storage_provider.g.dart';
 
 @riverpod
-FlutterSecureStorage secureStorage(SecureStorageRef ref) {
+FlutterSecureStorage secureStorage(Ref ref) {
   return const FlutterSecureStorage();
 }
 
@@ -38,7 +39,7 @@ class TokenService {
 }
 
 @riverpod
-TokenService tokenService(TokenServiceRef ref) {
+TokenService tokenService(Ref ref) {
   final storage = ref.watch(secureStorageProvider);
   return TokenService(storage);
 }

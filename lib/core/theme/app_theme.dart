@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:riverpod_test/core/constants/color_constants.dart';
 
 class AppTheme {
   AppTheme._();
@@ -7,21 +8,21 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      scaffoldBackgroundColor: Colors.white,
+      scaffoldBackgroundColor: ColorConstants.rowWhite,
 
       appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFF4CAF50),
-        foregroundColor: Colors.white,
+        backgroundColor: ColorConstants.green500,
+        foregroundColor: ColorConstants.rowWhite,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
       ),
 
       colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.green,
+        seedColor: ColorConstants.green,
         brightness: Brightness.light,
-        primary: const Color(0xFF2E7D32),
-        surface: const Color(0xFFF1F8E9),
+        primary: ColorConstants.green800,
+        surface: ColorConstants.lightGreen,
       ),
     );
   }
@@ -30,21 +31,21 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: Colors.black,
+      scaffoldBackgroundColor: ColorConstants.rowBlack,
 
       appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
+        backgroundColor: ColorConstants.rowBlack,
+        foregroundColor: ColorConstants.rowWhite,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
       ),
 
       colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.green,
+        seedColor: ColorConstants.green,
         brightness: Brightness.dark,
-        primary: const Color(0xFF2E7D32),
-        surface: const Color(0xFF121212),
+        primary: ColorConstants.green800,
+        surface: ColorConstants.refreshBlack,
       ),
     );
   }
