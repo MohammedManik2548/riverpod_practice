@@ -1,7 +1,11 @@
-.PHONY: all clean get build watch test analyze format fix
+.PHONY: all clean get build watch test analyze format fix run
 
 # Default task: Get dependencies, generate code, and run tests
 all: get build analyze test
+
+# Run the app
+run:
+	flutter run
 
 # Clean project and build files
 clean:
