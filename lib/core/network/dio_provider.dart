@@ -11,11 +11,12 @@ Dio dio(DioRef ref) {
   final dio = Dio(
     BaseOptions(
       baseUrl: ApiConstants.baseUrl,
-      connectTimeout: const Duration(seconds: 30),
-      receiveTimeout: const Duration(seconds: 30),
+      connectTimeout: ApiConstants.connectTimeout,
+      receiveTimeout: ApiConstants.receiveTimeout,
+      sendTimeout: ApiConstants.sendTimeout,
       headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
+        'Content-Type': ApiConstants.contentType,
+        'Accept': ApiConstants.accept,
       },
     ),
   );
@@ -26,27 +27,25 @@ Dio dio(DioRef ref) {
   dio.interceptors.add(
     InterceptorsWrapper(
       onRequest: (options, handler) async {
-        // Skip adding token if 'no-auth' is set in extra
         if (options.extra['no-auth'] == true) {
           return handler.next(options);
         }
 
         final token = await tokenService.getToken();
         if (token != null) {
-          options.headers['Authorization'] = 'Bearer $token';
+          options.headers['${ApiConstants.authorizationHeader}'] =
+              '${ApiConstants.bearerPrefix} $token';
         }
         return handler.next(options);
       },
       onError: (DioException e, handler) async {
         if (e.response?.statusCode == 401) {
-          // Token expired, try to refresh
           final success = await _refreshToken(ref);
           if (success) {
-            // Retry the original request
             final token = await tokenService.getToken();
-            e.requestOptions.headers['Authorization'] = 'Bearer $token';
-            
-            // Create a new request with the updated options
+            e.requestOptions.headers['${ApiConstants.authorizationHeader}'] =
+                '${ApiConstants.bearerPrefix} $token';
+
             final response = await dio.fetch(e.requestOptions);
             return handler.resolve(response);
           }
@@ -79,7 +78,6 @@ Future<bool> _refreshToken(DioRef ref) async {
   if (refreshToken == null) return false;
 
   try {
-    // We create a new Dio instance to avoid interceptor loop
     final dio = Dio(BaseOptions(baseUrl: ApiConstants.baseUrl));
     final response = await dio.post(
       ApiConstants.refreshToken,
@@ -89,7 +87,7 @@ Future<bool> _refreshToken(DioRef ref) async {
     if (response.statusCode == 200) {
       final newToken = response.data['token'];
       final newRefreshToken = response.data['refresh_token'];
-      
+
       await tokenService.saveToken(newToken);
       if (newRefreshToken != null) {
         await tokenService.saveRefreshToken(newRefreshToken);
@@ -97,7 +95,6 @@ Future<bool> _refreshToken(DioRef ref) async {
       return true;
     }
   } catch (e) {
-    // Refresh failed, logout user or clear tokens
     await tokenService.clearTokens();
   }
   return false;
