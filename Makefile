@@ -36,6 +36,10 @@ analyze:
 format:
 	dart format .
 
+# Check if code is formatted (used in CI)
+format-check:
+	dart format --set-exit-if-changed .
+
 # Automatically fix lint issues where possible
 fix:
 	dart fix --apply
