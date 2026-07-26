@@ -39,6 +39,9 @@ Dio dio(Ref ref) {
         }
         return handler.next(options);
       },
+      onResponse: (response, handler) {
+        return handler.next(response);
+      },
       onError: (DioException e, handler) async {
         if (e.response?.statusCode == 401) {
           final success = await _refreshToken(ref);
